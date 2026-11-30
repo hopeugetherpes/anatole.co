@@ -89,17 +89,6 @@ I’m also interested in **[radical transparency](https://en.wikipedia.org/wiki/
 This site isn't a portfolio, and I'm not a product. It's a space where I try to make sense of what I'm into and how I interact with the world, and maybe help others do the same. If anything here resonates with you, you're welcome here. My work is in the public domain, my inbox is open, my source code is public
 
 ---
-
-
-<p align="center">
-  The website is 
- <a href="https://github.com/hopeugetherpes/anatole.co">open source</a>
-<p align="center">
-   <a href="https://creativecommons.org/public-domain/cc0/">© CC0</a> Public domain dedication — no copyright required
-<p align="center">
-  <a href="mailto:anatole@anatole.co">anatole@anatole.co</a>  
-<p align="center">
-
 ## Standalone HTML projects
 
 - [Orbit Garden](https://anatole.co/orbit-garden.html): served from `public/orbit-garden.html`; source in `projects/orbit-garden.html`.
@@ -118,15 +107,14 @@ This site isn't a portfolio, and I'm not a product. It's a space where I try to 
 
 All standalone pages are included automatically when deploying this repository to Vercel, without additional configuration. Public URLs use lowercase filenames and omit download copy suffixes such as `(1)`.
 
-## Dependency maintenance
+---
 
-Use Node.js 24, `npm ci`, `npm run lint`, `npm test`, `npx tsc --noEmit`, and
-`npm audit` to validate dependency updates. The test command builds the production
-site and checks the homepage, 404 response, local resources, and security adapters.
+<p align="center">
+  The website is 
+ <a href="https://github.com/hopeugetherpes/anatole.co">open source</a>
+<p align="center">
+   <a href="https://creativecommons.org/public-domain/cc0/">© CC0</a> Public domain dedication — no copyright required
+<p align="center">
+  <a href="mailto:anatole@anatole.co">anatole@anatole.co</a>  
+<p align="center">
 
-The private `vendor/safe-minimatch` workspace delegates matching to upstream
-minimatch 11.0.1 while preserving the callable CommonJS and named ESM APIs used by
-ESLint's dependencies. Its `makeRe` facade supports the `.test()` operation used
-by the import restriction rule; RegExp serialization and `.exec()` are outside
-its supported surface. No matcher implementation is copied. Review this override
-when the lint dependencies adopt minimatch 11 directly.

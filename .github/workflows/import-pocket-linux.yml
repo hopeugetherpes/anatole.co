@@ -1,0 +1,41 @@
+name: Import Pocket Linux
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-pocket-linux.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch and verify the exact portable HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=3a2b8ab4156dcb8e4c0cf25753e097ce562049de450b6a37433cb9bb3d372a52
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          for attempt in $(seq 1 12); do
+            if curl --fail --location --silent --show-error --max-time 120 'https://anatole.co/pocket-linux.html' -o "$tmp" && printf '%s  %s\n' "$expected" "$tmp" | sha256sum --check --status; then
+              mkdir -p projects
+              cp "$tmp" projects/Pocket-Linux.html
+              if git diff --quiet -- projects/Pocket-Linux.html && git ls-files --error-unmatch projects/Pocket-Linux.html >/dev/null 2>&1; then
+                echo "Already up to date"
+                exit 0
+              fi
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add projects/Pocket-Linux.html
+              git commit -m 'Add standalone Pocket Linux HTML'
+              git push origin HEAD:main
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "The download did not match the verified SHA-256" >&2
+          exit 1

@@ -29,7 +29,7 @@ My hobbies live at the intersection of technology, emotion, and ethics. I believ
 
 Being neurodivergent in a world that often rewards conformity, I mostly found comfort and empowerment in the logic and creativity of computers. I'm obsessed with understanding how things work — taking apart electronics, understanding web engines, exploring Linux distros, and contributing to open-source projects
 
-I also run two Tor relays and propose Enclave, a lightweight in-browser encryption tool (without size limitation!) for privacy and I have a deep interest in [Mullvad browser](https://github.com/mullvad/mullvad-browser), a Firefox's hardened fork.
+I also run two Tor relays and propose Enclave, a lightweight in-browser encryption tool (without size limitation!) for privacy and I have a deep interest in [Firefly browser](https://anatole.co/firefly.html), a fork I've made of Ora.
 
 ---
 

@@ -240,12 +240,12 @@ export default function Home() {
               limitation!) for privacy and I have a deep
               interest in{" "}
               <a
-                href="https://github.com/mullvad/mullvad-browser"
+                href="https://anatole.co/firefly.html"
                 className="underline decoration-2 underline-offset-2 hover:text-gray-600 transition-colors"
               >
-                Mullvad Browser
-              </a>
-              , a hardened fork of Firefox.
+                Firefly
+              </a>{" "}
+              browser, a fork I've made of Ora.
             </p>
 
             <h3 className="text-2xl font-medium pt-4" style={{ color: "#706E70" }}>

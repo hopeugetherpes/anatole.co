@@ -83,7 +83,7 @@ export default function Home() {
         <div className="mb-12">
           <div className="w-32 h-32 rounded-full overflow-hidden mb-8 bg-gray-200">
             <Image
-              src="/anatole-portrait.webp"
+              src="/anatole-portrait-round.webp"
               alt="Anatole's profile photo"
               width={128}
               height={128}

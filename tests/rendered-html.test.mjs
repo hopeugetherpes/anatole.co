@@ -63,7 +63,7 @@ test("production homepage and local resources are served", { timeout: 30_000 }, 
   assert.match(missingHtml, /ERROR 404/);
   assert.match(missingHtml, /PAGE NOT FOUND/);
 
-  const resources = new Set(["/anatole-profile.png", "/favicon.svg"]);
+  const resources = new Set(["/anatole-portrait.webp", "/favicon.svg"]);
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const path = match[1].replaceAll("&amp;", "&");
     if (path.startsWith("/_next/")) resources.add(path);

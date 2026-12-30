@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://anatole.co/anatole-profile.png" alt="Anatole profile photo" width="180" />
+  <img src="public/anatole-portrait.webp" alt="Anatole profile photo" width="180" />
 </p>
 <h1 align="center">Hello, new friend — I’m Anatole</h1>
 <p align="center">
